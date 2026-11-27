@@ -146,13 +146,13 @@ function examresultpdf() {
   var oPrntWin = window.open(
     "",
     "_blank",
-    "width=450,height=470,left=400,top=100,menubar=yes,toolbar=no,location=no,scrollbars=yes"
+    "width=450,height=470,left=400,top=100,menubar=yes,toolbar=no,location=no,scrollbars=yes",
   );
   oPrntWin.document.open();
   oPrntWin.document.write(
     '<!doctype html><html><head><title>M A S T R O W A L L - Test Result</title><link rel="stylesheet" href="css/vendor/bootstrap.min.css"><link rel="stylesheet" href="/css/style.css"></head><body style="width:100%;" onload="print();"><div align="center"><div style="max-width:800px;padding:10px;border:1px solid #e2e2e2;text-align:left;background-color:white;">' +
       elem.innerHTML +
-      '<h4 style="width:100%;text-align:center;color:#0c29cd;"><a style="text-decoration:none;color:#0c29cd;" target="_blank" href="https://mastrowall.com">M A S T R O W A L L</a></h4></div></div></body></html>'
+      '<h4 style="width:100%;text-align:center;color:#0c29cd;"><a style="text-decoration:none;color:#0c29cd;" target="_blank" href="https://mastrowall.com">M A S T R O W A L L</a></h4></div></div></body></html>',
   );
   oPrntWin.document.close();
 }
@@ -389,13 +389,13 @@ function enrollmentinfo() {
   var oPrntWin = window.open(
     "",
     "_blank",
-    "width=450,height=470,left=400,top=100,menubar=yes,toolbar=no,location=no,scrollbars=yes"
+    "width=450,height=470,left=400,top=100,menubar=yes,toolbar=no,location=no,scrollbars=yes",
   );
   oPrntWin.document.open();
   oPrntWin.document.write(
     '<!doctype html><html><head><title>Exam Portal</title><link rel="stylesheet" href="css/vendor/bootstrap.min.css"><link rel="stylesheet" href="style.css"></head><body onload="print();">' +
       elem.innerHTML +
-      "</body></html>"
+      "</body></html>",
   );
   oPrntWin.document.close();
 }
@@ -428,7 +428,7 @@ function sendStmail() {
     error: function (error) {
       document.getElementById("mailsentstu").style.display = "none";
       alert(
-        "Error sending verification email! Please check Internet connection."
+        "Error sending verification email! Please check Internet connection.",
       );
     },
   });
@@ -436,7 +436,7 @@ function sendStmail() {
 
 var optionsS = {
   key: "rzp_live_LTmvi7swL9EliZ",
-  amount: "10000",
+  amount: "20000",
   currency: "INR",
   name: "MASTROWALL",
   image:
