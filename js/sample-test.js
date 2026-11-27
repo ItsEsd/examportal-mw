@@ -58,7 +58,7 @@ var userSetCookie = function (exdays, uid) {
       ";path=/;domain=mastrowall.com";
     document.body.style.backgroundImage = "none";
     document.body.innerHTML =
-      "<center style='margin-top:35vh;font-size:20px;color:#0c29cd;font-weight:bold;'><p>Loading...</p><h4 style='color:#484848;font-weight:bold;'>Exam Portal | MASTROWALL</h4><br><pre><font size='2'>©️ MASTROWALL 2024</font></pre></center>";
+      "<center style='margin-top:35vh;font-size:20px;color:#0c29cd;font-weight:bold;'><p>Loading...</p><h4 style='color:#484848;font-weight:bold;'>Exam Portal | MASTROWALL</h4><br><pre><font size='2'>©️ MASTROWALL </font></pre></center>";
     setTimeout(function () {
       window.location.reload();
     }, 1000);
