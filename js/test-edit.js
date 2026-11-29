@@ -85,7 +85,7 @@ $("document").ready(function () {
           }
 
           const previewst =
-            `<div style="width:220px;padding:10px;"><img src='` +
+            `<div style="width:220px;padding:10px;" class="previewst"><img src='` +
             imageUrl +
             `' style="width:200px;" id="previewst"/><button style="margin-top:5px;font-size:14px;padding:4px 6px;color:red;background:white;cursor:pointer;width:200px;border-radius:5px;display:inline-block;" onclick='document.getElementById("qstimg").value = "null";$("#previewst").remove();$(this).remove();'>Remove</button></div>`;
 
@@ -98,6 +98,9 @@ $("document").ready(function () {
         const previewst = `<p style="color:red;width:100%;"  id="previewst">Error uploading image</p>`;
         $(previewst).insertAfter("#conq");
         console.error("Error uploading image:", error);
+        setTimeout(() => {
+          $("#previewst").remove();
+        }, 10000);
       }
     }
   });
@@ -133,7 +136,7 @@ $("document").ready(function () {
             $("#previewop").remove();
           }
           const previewop =
-            `<div style="width:220px;padding:10px;"><img src='` +
+            `<div style="width:220px;padding:10px;" class="previewop"><img src='` +
             imageUrl +
             `' style="width:200px;margin-top:20px;" id="previewop"/><button style="margin-top:5px;font-size:14px;padding:4px 6px;color:red;background:white;cursor:pointer;width:200px;border-radius:5px;display:inline-block;" onclick='document.getElementById("opimg").value = "null";$("#previewop").remove();$(this).remove(); for (var k = 0; k <= 3; k++) { document.getElementsByClassName("optionss")[k].required = true; document.getElementsByClassName("optionss")[k].value = ""; }'>Remove</button></div>`;
           $(previewop).insertAfter("#opsimg");
@@ -147,6 +150,9 @@ $("document").ready(function () {
         const previewop = `<p style="color:#f75252;width:100%;"  id="previewop">Error uploading image</p>`;
         $(previewop).insertAfter("#opsimg");
         console.error("Error uploading image:", error);
+        setTimeout(() => {
+          $("#previewop").remove();
+        }, 10000);
       }
     }
   });
@@ -157,7 +163,7 @@ quesfrm.addEventListener("submit", (event) => {
   var ekey = JSON.stringify($("#chkey").val());
   var quST = encodeURIComponent(JSON.stringify($("#qst").val() + "{qfin}"));
   var quSTimg = encodeURIComponent(
-    JSON.stringify($("#qstimg").val() + "{qfin}")
+    JSON.stringify($("#qstimg").val() + "{qfin}"),
   );
   var OPA = encodeURIComponent(JSON.stringify($("#opa").val() + "{qfin}"));
   var OPB = encodeURIComponent(JSON.stringify($("#opb").val() + "{qfin}"));
@@ -165,7 +171,7 @@ quesfrm.addEventListener("submit", (event) => {
   var OPD = encodeURIComponent(JSON.stringify($("#opd").val() + "{qfin}"));
   var OPImg = encodeURIComponent(JSON.stringify($("#opimg").val() + "{qfin}"));
   var ANQST = encodeURIComponent(
-    JSON.stringify($("#anqs").val().toUpperCase() + "{qfin}")
+    JSON.stringify($("#anqs").val().toUpperCase() + "{qfin}"),
   );
   var url1 = "https://script.google.com/macros/s/";
   var url2 =
@@ -212,7 +218,9 @@ quesfrm.addEventListener("submit", (event) => {
 });
 
 function ctrlqs(e) {
-  $("#previewst, #previewop").remove();
+  if ($("#previewst, #previewop, .previewst, .previewop").length) {
+    $("#previewst, #previewop, .previewst, .previewop").remove();
+  }
   var re = e.result;
   if (re === "Value updated successfully!") {
     document.getElementById("qupdated").style.display = "block";
@@ -393,7 +401,7 @@ function prevqsetexend(e) {
     var oPrntWin = window.open(
       "",
       "_blank",
-      "width=450,height=470,left=400,top=100,menubar=yes,toolbar=no,location=no,scrollbars=yes"
+      "width=450,height=470,left=400,top=100,menubar=yes,toolbar=no,location=no,scrollbars=yes",
     );
     if (oPrntWin === null || typeof oPrntWin === "undefined") {
       alert("Pop-up was blocked. Please enable pop-ups for this site.");
@@ -412,7 +420,7 @@ function prevqsetexend(e) {
         elem1.innerHTML +
         '</div><div align="left" style="max-width:1000px;background-color:#d6d6d6;padding:10px;">Answer Key:<br>' +
         elem3.innerHTML +
-        '</div><hr style="max-width:1000px;"><h4><a target=\'_blank\' href="https://mastrowall.com" style="text-decoration:none;color:#0c29cd;"><b>M A S T R O W A L L</b></a></h4></div></center></body></html>'
+        '</div><hr style="max-width:1000px;"><h4><a target=\'_blank\' href="https://mastrowall.com" style="text-decoration:none;color:#0c29cd;"><b>M A S T R O W A L L</b></a></h4></div></center></body></html>',
     );
     oPrntWin.document.close();
   }, 3000);
@@ -428,7 +436,7 @@ function prevqset(e) {
     document.getElementById("eduextimedur").innerHTML = reslt[0].TDuration;
     document.getElementById("eduexmid").innerHTML = reslt[0].ExamID;
     document.getElementById("eduexmpss").innerHTML = JSON.parse(
-      reslt[0].ExamPass
+      reslt[0].ExamPass,
     );
     document.getElementById("stdassign").disabled = false;
     var qststr = reslt[0].QuesSTFinal;
