@@ -926,7 +926,7 @@ html {
 #crtans {
   height: 150px;
   overflow-y: scroll;
-  border: 1px solid grey;
+  border: 0px;
   padding: 5px;
   padding-top: 7px !important;
 }
