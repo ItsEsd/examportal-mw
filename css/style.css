@@ -928,7 +928,7 @@ html {
   overflow-y: scroll;
   border: 0px;
   padding: 5px;
-  padding-top: 7px !important;
+  padding-top: 15px !important;
 }
 
 #crtans2::-webkit-scrollbar {
